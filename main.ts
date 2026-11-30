@@ -9,6 +9,13 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 const LINE =
   "I hired a life coach; he quit and hired me as a cautionary tale.";
 
+// The gate only judges 1–200 UTF-8 characters of non-whitespace text:
+// refuse to write anything that could not be judged, instead of
+// silently submitting an invalid entry.
+if (LINE.trim().length === 0 || [...LINE].length > 200) {
+  throw new Error("entry line fails the 1–200 character gate");
+}
+
 // Create /output if needed, but never delete it: the grader may run this
 // with a root-owned output directory inside a sticky parent, where
 // deleting the directory itself fails with EPERM.
